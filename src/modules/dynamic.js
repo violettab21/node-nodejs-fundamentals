@@ -1,9 +1,15 @@
+import process from "node:process";
 const dynamic = async () => {
-  // Write your code here
-  // Accept plugin name as CLI argument
-  // Dynamically import plugin from plugins/ directory
-  // Call run() function and print result
-  // Handle missing plugin case
+  const args = process.argv;
+  try {
+    const plugin = await import(
+      new URL(`./plugins/${args[2]}.js`, import.meta.url)
+    );
+    console.log(plugin.run());
+  } catch {
+    console.log("Plugin not found");
+    process.exit(1);
+  }
 };
 
 await dynamic();
