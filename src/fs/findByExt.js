@@ -21,10 +21,11 @@ const findByExt = async () => {
       .join("\n");
     if (filtered.length === 0) {
       console.log("No files found");
+    } else {
+      console.log(filtered);
     }
-    console.log(filtered);
   } catch (err) {
-    if ((err.code = "ENOENT")) {
+    if ((err.code === "ENOENT")) {
       throw new Error("FS operation failed");
     } else {
       throw err;

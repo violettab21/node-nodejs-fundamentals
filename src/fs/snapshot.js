@@ -9,9 +9,10 @@ const snapshot = async () => {
     });
     const filesContent = await Promise.all(
       files.map(async (value) => {
-        const fileDetails = await fs.stat(path.resolve("workspace", value));
+        const filePath = path.resolve(folderPath, value);
+        const fileDetails = await fs.stat(filePath);
         if (fileDetails.isFile()) {
-          const content = await fs.readFile(path.resolve("workspace", value), {
+          const content = await fs.readFile(filePath, {
             encoding: "base64",
           });
           return {
@@ -36,7 +37,11 @@ const snapshot = async () => {
       JSON.stringify(dataToWrite),
     );
   } catch {
-    throw new Error("FS operation failed");
+    if (err.code === "ENOENT") {
+      throw new Error("FS operation failed");
+    } else {
+      throw err;
+    }
   }
 };
 

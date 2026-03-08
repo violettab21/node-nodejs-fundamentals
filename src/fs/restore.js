@@ -4,9 +4,21 @@ import path from "node:path";
 const restore = async () => {
   try {
     const filePath = path.resolve(import.meta.dirname, "../../snapshot.json");
-    console.log(filePath);
     const data = await fs.readFile(filePath, { encoding: "utf-8" });
     const snapshot = JSON.parse(data);
+    const restoredPath = path.resolve(
+      import.meta.dirname,
+      "../../workspace_restored",
+    );
+    try {
+      await fs.access(restoredPath);
+      throw new Error("FS operation failed");
+    } catch (err) {
+      if (err.code !== "ENOENT") {
+        throw err;
+      }
+    }
+
     await fs.mkdir(
       path.resolve(import.meta.dirname, "../../workspace_restored"),
       {
@@ -30,7 +42,7 @@ const restore = async () => {
       }
     }
   } catch (err) {
-    if ((err.code = "ENOENT")) {
+    if (err.code === "ENOENT") {
       throw new Error("FS operation failed");
     } else {
       throw err;
