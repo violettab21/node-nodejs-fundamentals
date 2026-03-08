@@ -1,9 +1,10 @@
-import { parentPort } from 'worker_threads';
+import { parentPort } from "worker_threads";
 
-// Receive array from main thread
-// Sort in ascending order
-// Send back to main thread
+const sortArray = (arr) => {
+  const arrNew = [...arr];
+  return arrNew.sort((a, b) => a - b);
+};
 
-parentPort.on('message', (data) => {
-  // Write your code here
+parentPort.on("message", (data) => {
+  parentPort.postMessage(sortArray(data));
 });
