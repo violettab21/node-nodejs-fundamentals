@@ -45,6 +45,14 @@ const compressDir = async () => {
               content: fileContent,
             }) + "|",
           );
+          console.log(
+            "Compressed part",
+            JSON.stringify({
+              path: filePath,
+              fileName: fileName,
+              content: fileContent,
+            }) + "|",
+          );
           resolve();
         });
       });

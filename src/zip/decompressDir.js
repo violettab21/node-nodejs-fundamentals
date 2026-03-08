@@ -30,7 +30,7 @@ const decompressDir = async () => {
       resolve();
     });
   });
-
+  console.log("Decompressed data:", decompressionRes);
   const parts = decompressionRes
     .toString()
     .trim()
@@ -38,16 +38,12 @@ const decompressDir = async () => {
     .filter((el) => el.length > 0)
     .map((el) => JSON.parse(el.trim()));
 
-  console.log(parts);
-
   await fsPromise.mkdir(decompressedPath, {
     recursive: true,
   });
-  console.log(parts);
+  console.log("Transformed decompressed data:", parts);
   for (let file of parts) {
-    console.log(file);
     const folderPath = path.dirname(path.resolve(decompressedPath, file.path));
-    console.log(folderPath);
     await fsPromise.mkdir(folderPath, { recursive: true });
     const ws = fs.createWriteStream(path.resolve(decompressedPath, file.path));
     ws.write(file.content);
