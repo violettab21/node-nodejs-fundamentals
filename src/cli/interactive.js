@@ -18,13 +18,13 @@ const interactive = () => {
         break;
       }
       case "cwd": {
-        console.log(process.cwd());
+        console.log("Current working directory:", process.cwd());
         rl.prompt();
         break;
       }
       case "date": {
         const date = new Date().toISOString();
-        console.log(date);
+        console.log("Current date and time in ISO format:", date);
         rl.prompt();
         break;
       }

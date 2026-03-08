@@ -7,8 +7,9 @@ const progress = () => {
     length: { type: "string", default: "30" },
     color: { type: "string", default: "#ffffff" },
   };
-  const resetColor = "\x1b[0m";
   const { values } = utils.parseArgs({ options });
+
+  const resetColor = "\x1b[0m";
 
   const transformColorToAnsi = (string) => {
     const red = parseInt(string.slice(1, 3), 16);
@@ -46,7 +47,7 @@ const progress = () => {
       clearInterval(interval);
 
       process.stdout.write(`\r${getProgressBar(100, values.length)} ${100}%\n`);
-      process.stdout.write("Done!\n");
+      process.stdout.end("Done!\n");
     } else {
       process.stdout.write(
         `\r${getProgressBar(Math.round(progress), values.length)} ${Math.round(progress)}%`,
